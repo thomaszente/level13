@@ -78,17 +78,6 @@ a{color:inherit}
 .ex div{position:relative;padding-left:34px}
 .ex svg{position:absolute;left:0;top:6px;width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.2}
 .ex p{color:var(--mute);font-size:16px;margin:4px 0 0}
-.chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:34px 0 10px;max-width:980px}
-.chain div{flex:1 1 130px;border:1px solid var(--line);border-left:0;padding:14px 16px;background:rgba(13,12,18,.82);position:relative}
-.chain div:first-child{border-left:1px solid var(--line)}
-.chain div:not(:last-child)::after{content:"";position:absolute;right:-6px;top:50%;width:10px;height:10px;margin-top:-5px;background:var(--bg);border-top:1px solid var(--gold2);border-right:1px solid var(--gold2);transform:rotate(45deg);z-index:1}
-.chain b{display:block;font-weight:400;color:var(--gold2);font-size:15px}
-.chain span{font-size:13.5px;color:var(--mute)}
-.cap{font-size:13px;color:var(--mute);margin:0 0 34px}
-.rules{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px;max-width:820px}
-.rules li{border-top:1px solid var(--line);padding-top:14px}
-.rules h3{color:var(--gold2);font-size:24px;margin-bottom:4px}
-.rules p{color:var(--mute);font-size:16px;margin:0}
 /* sanctuary */
 .sanct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(30px,5vw,80px);align-items:center}
 .plan{width:100%;max-width:520px;aspect-ratio:1;justify-self:center}
@@ -138,8 +127,7 @@ footer .motto{font-family:"Cormorant Garamond",serif;font-style:italic;font-size
 }
 @media(max-width:600px){
  body{font-size:16px}
- .vals,.ex,.rules{grid-template-columns:minmax(0,1fr)}
- .chain{flex-direction:column}.chain div{border-left:1px solid var(--line);border-top:0}.chain div:first-child{border-top:1px solid var(--line)}.chain div{flex:none}.chain div:not(:last-child)::after{right:auto;left:20px;top:auto;bottom:-6px;margin-top:0;transform:rotate(135deg)}
+ .vals,.ex{grid-template-columns:minmax(0,1fr)}
  .spaces li{grid-template-columns:minmax(0,1fr);gap:2px}
  .present{display:none}
  .deck span{min-width:7em}
@@ -199,7 +187,7 @@ footer .motto{font-family:"Cormorant Garamond",serif;font-style:italic;font-size
   <div class="wrap"><div class="col">
    <p class="kicker rv">The Society</p>
    <h2 class="rv">Not a membership. <em>A frequency.</em></h2>
-   <p class="lede rv">A curated circle of artists, audiophiles, builders, visionaries and the quietly curious. Invitation first. Presence always.</p>
+   <p class="lede rv">A curated circle of artists, builders, visionaries and the quietly curious. Invitation first. Presence always.</p>
    <ul class="vals rv" id="vals"></ul>
   </div></div>
  </section>
@@ -213,19 +201,6 @@ footer .motto{font-family:"Cormorant Garamond",serif;font-style:italic;font-size
    <p class="moons-cap">Thirteen moons in a year. The vision: one gathering for each.</p></div>
    <div class="ex rv" id="ex"></div>
   </div></div>
- </section>
-
- <section class="ch" id="sound" data-name="The Sound">
-  <div class="wrap">
-   <div class="col">
-    <p class="kicker rv">The Sound</p>
-    <h2 class="rv">The aim: <em>the best-sounding room in Austin.</em></h2>
-    <p class="lede rv">Before the walls, the sound. A custom analogue system, hand-built and tuned to the room. Warm, dynamic, and clear enough to hear the space between the notes.</p>
-   </div>
-   <div class="chain rv" id="chain"></div>
-   <p class="cap rv">The concept signal chain. Analogue from the record to the air.</p>
-   <ul class="rules rv" id="rules"></ul>
-  </div>
  </section>
 
  <section class="ch" id="sanctuary" data-name="The Sanctuary">
@@ -256,7 +231,7 @@ footer .motto{font-family:"Cormorant Garamond",serif;font-style:italic;font-size
      <label for="n">Name</label><input id="n" name="n" autocomplete="name" required>
      <label for="e">Email</label><input id="e" name="e" type="email" autocomplete="email" required>
      <label for="r">I come as</label>
-     <select id="r" name="r"><option>A founding member</option><option>An artist</option><option>An audiophile</option><option>A collaborator</option><option>A venue partner</option><option>An investor</option><option>Simply curious</option></select>
+     <select id="r" name="r"><option>A founding member</option><option>An artist</option><option>A collaborator</option><option>A venue partner</option><option>An investor</option><option>Simply curious</option></select>
      <label for="w">What brought you here?</label><textarea id="w" name="w"></textarea>
      <button class="enter" type="submit">Request an invitation</button>
     </form>
@@ -296,10 +271,8 @@ $('#twelve').innerHTML=['Twelve signs','Twelve months','Twelve hours a turn','Tw
 $('#vals').innerHTML=[['Presence','Phones down. Fully here.'],['Unity','Many disciplines, one room.'],['Expression','Make something true. Share it.'],['Discovery','Arrive curious. Leave changed.']].map(([h,p])=>`<li><h3>${h}</h3><p>${p}</p></li>`).join('');
 $('#moons').innerHTML=Array.from({length:13},(_,i)=>`<i style="--p:${(i/12*200-100).toFixed(0)}%"></i>`).join('');
 const ic={sound:'<path d="M2 10h2M6 6v8M10 3v14M14 6v8M18 9v2"/>',art:'<circle cx="10" cy="10" r="8"/><path d="M10 2v16M2 10h16"/>',talk:'<path d="M3 4h14v9H8l-4 3v-3H3z"/>',rite:'<path d="M10 2l2.5 5.5L18 10l-5.5 2.5L10 18l-2.5-5.5L2 10l5.5-2.5z"/>'};
-$('#ex').innerHTML=[['sound','Sound','Records on a custom analogue system, in a room tuned for listening.'],['art','Art','Immersive works you walk into, not past.'],['talk','Dialogue','Small circles. Real conversation. No stage.'],['rite','Thresholds','Seasonal rituals, reimagined for now.']].map(([k,h,p])=>`<div><svg viewBox="0 0 20 20">${ic[k]}</svg><h3>${h}</h3><p>${p}</p></div>`).join('');
-$('#chain').innerHTML=[['Vinyl','Records first'],['Rotary mixer','Analogue, hand-played'],['Valve stage','Tube warmth'],['Analogue crossover','Every driver its range'],['Custom speakers','Built for this room'],['Tuned room','Acoustics as instrument']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
-$('#rules').innerHTML=[['Analogue path','No shortcuts between the needle and your ears.'],['Built for the room','Speakers, placement and treatment designed together, not bought off a shelf.'],['Clarity over volume','Detail you can feel at a level you can stay in all night.'],['Selectors who listen','Long sets, rotary mixers, records chosen for the system.'],['Listening sessions','Albums played start to finish for people who care how it sounds.'],['Always tuned','The room measured, adjusted and cared for like an instrument.']].map(([h,p])=>`<li><h3>${h}</h3><p>${p}</p></li>`).join('');
-$('#spaces').innerHTML=[['The Threshold','An unmarked door. The city falls away.'],['The Lounge','A private members room for slow evenings.'],['The Chamber','An underground floor built around the custom analogue system, tuned to the room.'],['The Listening Room','A hi-fi lounge for records, sitting still and listening closely.'],['The Gallery','Twelve alcoves of immersive art, circling the centre.'],['The Circle','A space for conversation, ceremony and small gatherings.']].map(([b,s])=>`<li><b>${b}</b><span>${s}</span></li>`).join('');
+$('#ex').innerHTML=[['sound','Sound','Underground music on serious systems, in rooms built to listen.'],['art','Art','Immersive works you walk into, not past.'],['talk','Dialogue','Small circles. Real conversation. No stage.'],['rite','Thresholds','Seasonal rituals, reimagined for now.']].map(([k,h,p])=>`<div><svg viewBox="0 0 20 20">${ic[k]}</svg><h3>${h}</h3><p>${p}</p></div>`).join('');
+$('#spaces').innerHTML=[['The Threshold','An unmarked door. The city falls away.'],['The Lounge','A private members room for slow evenings.'],['The Chamber','An underground floor around an exceptional sound system.'],['The Gallery','Twelve alcoves of immersive art, circling the centre.'],['The Circle','A space for conversation, ceremony and small gatherings.']].map(([b,s])=>`<li><b>${b}</b><span>${s}</span></li>`).join('');
 $('#path').innerHTML=[['Now','The Society','Building the identity and the first circle.'],['Next','The Gatherings','Secret, intimate experiences across Austin.'],['Someday','The Sanctuary','A permanent home for the community.']].map(([s,t,p])=>`<div><small>${s}</small><strong>${t}</strong><p>${p}</p></div>`).join('');
 // plan
 {let g='';const C=260;
@@ -337,7 +310,6 @@ const T=[
  {r:1.08,t:.18,k:[1,0,0,0,0,0],sp:0,lb:1,ox:.7,gl:.6},
  {r:1,t:1.0,k:[.35,.35,.35,.35,.35,.35],sp:.8,lb:0,ox:.7,gl:1},
  {r:1.12,t:1.25,k:[0,0,1,1,0,0],sp:0,lb:0,ox:.72,gl:.8},
- {r:1.15,t:.08,k:[1,0,0,0,0,0],sp:0,lb:0,ox:.74,gl:1.3,al:.85},
  {r:.9,t:.05,k:[1,0,0,0,0,0],sp:.25,lb:0,ox:.5,gl:.4,al:.35},
  {r:.5,t:.7,k:[0,0,0,0,1,0],sp:1,lb:0,ox:.5,gl:2}];
 const S={r:1,t:.95,k:[0,0,0,0,1,0],sp:0,lb:0,ox:.5,gl:1,al:1};
@@ -345,9 +317,9 @@ let tgt=T[0];
 
 const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('in');const i=secs.indexOf(e.target);cur=i;tgt=T[i];
  $('#where').textContent=e.target.dataset.name;
- document.body.classList.toggle('centered',i===0||i===6||i===5);
+ document.body.classList.toggle('centered',i===0||i===5||i===4);
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.id===e.target.id));
- try{history.replaceState(null,'','#'+e.target.id)}catch(_){}}}},{rootMargin:'-45% 0px -45% 0px',threshold:0});
+ try{history.replaceState(null,'','#'+e.target.id)}catch(_){}}}},{threshold:.45});
 secs.forEach(s=>io.observe(s));
 if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el)setTimeout(()=>el.scrollIntoView(),60)}
 
